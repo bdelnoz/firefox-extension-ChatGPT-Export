@@ -18,8 +18,7 @@
     "downloads",
     "scripting",
     "storage",
-    "tabs",
-    "offscreen"
+    "tabs"
   ],
   "host_permissions": [
     "https://chatgpt.com/*",
@@ -29,7 +28,10 @@
     "https://*.blob.core.windows.net/*"
   ],
   "background": {
-    "service_worker": "background.js"
+    "scripts": [
+      "offscreen.js",
+      "background.js"
+    ]
   },
   "content_scripts": [
     {
@@ -52,5 +54,11 @@
     "32": "icons/icon32.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "chatgpt-export@noxoz.be",
+      "strict_min_version": "121.0"
+    }
   }
 }

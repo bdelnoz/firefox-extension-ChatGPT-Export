@@ -29,3 +29,13 @@ donate-mini.js
 export-style.css
 icons/
 ```
+
+## Firefox
+
+1. Extract the Firefox ZIP.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Charger un module complémentaire temporaire…**.
+4. Select the `manifest.json` from the extracted folder.
+5. Open or reload ChatGPT.
+
+This Firefox build uses the same exporter code and UI. The Chrome/Brave Offscreen API is replaced by a Firefox-compatible background-page Blob transfer handler.

@@ -53,33 +53,10 @@ function sanitizeRelativeDownloadPath(value) {
 }
 
 async function ensureOffscreenDownloadDocument() {
-  if (!chrome.offscreen?.createDocument) throw new Error('OFFSCREEN_API_UNAVAILABLE');
-  const offscreenUrl = chrome.runtime.getURL(OFFSCREEN_DOCUMENT_PATH);
-  if (chrome.runtime.getContexts) {
-    const contexts = await chrome.runtime.getContexts({
-      contextTypes: ['OFFSCREEN_DOCUMENT'],
-      documentUrls: [offscreenUrl]
-    });
-    if (contexts.length) return;
-  }
-  if (creatingOffscreenDocument) {
-    await creatingOffscreenDocument;
-    return;
-  }
-  creatingOffscreenDocument = chrome.offscreen.createDocument({
-    url: OFFSCREEN_DOCUMENT_PATH,
-    reasons: ['BLOBS'],
-    justification: 'Create temporary Blob URLs for large ZIP parts before saving them with chrome.downloads.'
-  });
-  try {
-    await creatingOffscreenDocument;
-  } catch (error) {
-    const message = String(error?.message || error);
-    // If another extension context created it concurrently, continuing is safe.
-    if (!/single offscreen|already exists|Only a single offscreen/i.test(message)) throw error;
-  } finally {
-    creatingOffscreenDocument = null;
-  }
+  // Firefox does not implement Chrome's offscreen API.
+  // offscreen.js is loaded directly as a background script in the Firefox build,
+  // so the Blob transfer handler is already resident in this extension context.
+  return;
 }
 
 function waitForDownloadTerminal(downloadId, timeoutMs = 30 * 60 * 1000) {
@@ -147,8 +124,7 @@ async function releaseOffscreenTransfer(transferId) {
 
 async function downloadBatchZip(url, relativePath, transferId = '', saveAs = false) {
   const sourceUrl = String(url || '').trim();
-  const expectedPrefix = `blob:chrome-extension://${chrome.runtime.id}/`;
-  if (!sourceUrl.startsWith(expectedPrefix)) throw new Error('INVALID_BATCH_BLOB_URL');
+  if (!sourceUrl.startsWith(`blob:`)) throw new Error('INVALID_BATCH_BLOB_URL');
   const filename = sanitizeRelativeDownloadPath(relativePath);
   let downloadId = 0;
   try {

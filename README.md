@@ -1,15 +1,3 @@
-################################################################################
-# DOCUMENT INFORMATION
-################################################################################
-# Document Name    : README.md
-# Document Full Path & name : README.md
-# Author         : Bruno DELNOZ
-# Email          : bruno.delnoz@protonmail.com
-# Version        : V1.0
-# Date  / Time   : 2026-02-09 19:22:16
-# Project : firefox-extension-ChatGPT-Export
-# Short description : Project overview
-################################################################################
 # ChatGPT Export by NoXoZ.be - v6.1.4
 
 > Independent project. Not affiliated with, endorsed by, sponsored by, or officially connected to OpenAI. Author: Bruno DELNOZ / NoXoZ.be.
